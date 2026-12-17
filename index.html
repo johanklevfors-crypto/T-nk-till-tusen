@@ -181,7 +181,12 @@
     width: 100%;
     max-width: 900px;
   }
-  .owl { flex: 0 0 auto; width: 88px; height: 126px; filter: drop-shadow(0 5px 9px rgba(0,0,0,0.5)); }
+  .owl {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 132px;
+    filter: drop-shadow(-1.5px -1.5px 0 rgba(255,255,255,0.45)) drop-shadow(3px 4px 5px rgba(0,0,0,0.5));
+  }
   body.lights-off .owl { opacity: 0.25; }
   .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
   .pointer { width: 90px; height: 74px; margin-bottom: -8px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55)); }
@@ -288,22 +293,20 @@
   </div>
 
   <div class="stage">
-    <svg class="owl" viewBox="0 0 84 120" aria-hidden="true">
-      <ellipse cx="42" cy="66" rx="34" ry="48" fill="#b0aba0" opacity="0.55"/>
-      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#a5a29b" stroke="#6e5312" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="none" stroke="#d8d3c6" stroke-width="1" opacity="0.6" transform="translate(-1,-1)"/>
-      <circle cx="31" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
-      <circle cx="31" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
-      <circle cx="53" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
-      <circle cx="31" cy="44" r="5" fill="#3a362e"/>
-      <circle cx="53" cy="44" r="5" fill="#3a362e"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#6e5312" stroke-width="2.5" stroke-linecap="round"/>
+    <svg class="owl" viewBox="0 0 100 150" aria-hidden="true">
+      <g fill="#3a362e">
+        <path d="M32 116 L14 142 L34 132 L42 140 L48 118 Z"/>
+        <path d="M50 20 C29 20 21 47 23 76 C25 105 36 124 50 124 C64 124 75 105 77 76 C79 47 71 20 50 20 Z"/>
+        <path d="M37 13 L41 1 L48 11 Z"/>
+        <path d="M54 11 L61 1 L65 14 Z"/>
+        <path d="M67 30 L84 39 L66 46 Z"/>
+      </g>
+      <circle cx="59" cy="33" r="9.5" fill="#f2eee4"/>
+      <circle cx="59" cy="33" r="9.5" fill="none" stroke="#3a362e" stroke-width="2.5"/>
+      <circle cx="59" cy="33" r="3.6" fill="#3a362e"/>
+      <path d="M40 58 Q57 78 48 110" fill="none" stroke="#c6c1b4" stroke-width="2.5" opacity="0.85"/>
+      <path d="M43 124 v13 M59 124 v13" stroke="#3a362e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M43 137 l-8 7 M43 137 v9 M43 137 l8 7 M59 137 l-8 7 M59 137 v9 M59 137 l8 7" stroke="#3a362e" stroke-width="3" stroke-linecap="round" fill="none"/>
     </svg>
 
     <div class="wheel-wrap">
@@ -325,22 +328,20 @@
       <div class="hub"></div>
     </div>
 
-    <svg class="owl" viewBox="0 0 84 120" aria-hidden="true" style="transform: scaleX(-1)">
-      <ellipse cx="42" cy="66" rx="34" ry="48" fill="#b0aba0" opacity="0.55"/>
-      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#a5a29b" stroke="#6e5312" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="none" stroke="#d8d3c6" stroke-width="1" opacity="0.6" transform="translate(-1,-1)"/>
-      <circle cx="31" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
-      <circle cx="31" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
-      <circle cx="53" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
-      <circle cx="31" cy="44" r="5" fill="#3a362e"/>
-      <circle cx="53" cy="44" r="5" fill="#3a362e"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#6e5312" stroke-width="2.5" stroke-linecap="round"/>
+    <svg class="owl" viewBox="0 0 100 150" aria-hidden="true" style="transform: scaleX(-1)">
+      <g fill="#3a362e">
+        <path d="M32 116 L14 142 L34 132 L42 140 L48 118 Z"/>
+        <path d="M50 20 C29 20 21 47 23 76 C25 105 36 124 50 124 C64 124 75 105 77 76 C79 47 71 20 50 20 Z"/>
+        <path d="M37 13 L41 1 L48 11 Z"/>
+        <path d="M54 11 L61 1 L65 14 Z"/>
+        <path d="M67 30 L84 39 L66 46 Z"/>
+      </g>
+      <circle cx="59" cy="33" r="9.5" fill="#f2eee4"/>
+      <circle cx="59" cy="33" r="9.5" fill="none" stroke="#3a362e" stroke-width="2.5"/>
+      <circle cx="59" cy="33" r="3.6" fill="#3a362e"/>
+      <path d="M40 58 Q57 78 48 110" fill="none" stroke="#c6c1b4" stroke-width="2.5" opacity="0.85"/>
+      <path d="M43 124 v13 M59 124 v13" stroke="#3a362e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M43 137 l-8 7 M43 137 v9 M43 137 l8 7 M59 137 l-8 7 M59 137 v9 M59 137 l8 7" stroke="#3a362e" stroke-width="3" stroke-linecap="round" fill="none"/>
     </svg>
   </div>
 
