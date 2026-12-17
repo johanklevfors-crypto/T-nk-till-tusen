@@ -169,8 +169,20 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
     text-align: center;
   }
-  .start-bar { margin-top: 16px; display: flex; gap: 14px; align-items: center; }
+  .start-bar { margin-top: 16px; display: flex; gap: 18px; align-items: center; }
   #startBtn { font-size: 1.25rem; padding: 14px 34px; }
+  #lightsBtn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 14px 6px;
+    border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%;
+    min-width: 92px;
+  }
+  #lightsBtn svg { width: 44px; height: 40px; }
+  #lightsBtn .lbl { font-size: 0.62rem; letter-spacing: 0.5px; text-transform: uppercase; }
+  body.lights-off #lightsBtn { filter: brightness(1.25); box-shadow: 0 0 18px rgba(212,175,55,0.8), 0 3px 0 #6b5210; }
   #startBtn:disabled { filter: grayscale(0.7) brightness(0.7); cursor: wait; }
   body.lights-off #result { color: var(--gold); }
 </style>
@@ -201,9 +213,6 @@
         <button type="button" id="timeUp" aria-label="Öka tid">+</button>
       </div>
       <span style="opacity:0.8; font-size:0.9rem">(ändras i steg om 1 sekund)</span>
-    </div>
-    <div class="row">
-      <button type="button" class="secondary" id="lightsBtn">Släck allt utom hjulet</button>
     </div>
   </div>
 
@@ -253,6 +262,19 @@
 
   <div class="start-bar">
     <button type="button" id="startBtn">Starta hjulet</button>
+    <button type="button" id="lightsBtn" title="Släck eller tänd allt utom hjulet">
+      <svg viewBox="0 0 44 40" aria-hidden="true">
+        <path d="M9 10 L15 2 L19 8 Z" fill="#2a1e05"/>
+        <path d="M35 10 L29 2 L25 8 Z" fill="#2a1e05"/>
+        <ellipse cx="22" cy="22" rx="17" ry="17" fill="#7a5c14"/>
+        <circle cx="15" cy="18" r="7" fill="#f5efe0"/>
+        <circle cx="29" cy="18" r="7" fill="#f5efe0"/>
+        <circle cx="15" cy="18" r="3.2" fill="#101c3a"/>
+        <circle cx="29" cy="18" r="3.2" fill="#101c3a"/>
+        <path d="M22 24 L18.5 29 L22 32.5 L25.5 29 Z" fill="#f5efe0"/>
+      </svg>
+      <span class="lbl" id="lightsLbl">Släck ljus</span>
+    </button>
   </div>
 
   <div class="meander" style="margin-top:28px"></div>
@@ -385,7 +407,7 @@
   });
   document.getElementById('lightsBtn').addEventListener('click', function () {
     var off = document.body.classList.toggle('lights-off');
-    this.textContent = off ? 'Tänd allt igen' : 'Släck allt utom hjulet';
+    document.getElementById('lightsLbl').textContent = off ? 'Tänd ljus' : 'Släck ljus';
   });
 
   generate();
