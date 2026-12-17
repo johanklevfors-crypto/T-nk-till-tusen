@@ -31,7 +31,6 @@
     transition: background 0.6s;
   }
   body.lights-off {
-    background: #000;
     color: var(--ivory);
   }
   .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
@@ -326,7 +325,6 @@
         <circle cx="29" cy="18" r="3.2" fill="#3a362e"/>
         <path d="M22 24 L18.5 29 L22 32.5 L25.5 29 Z" fill="#f2eee4"/>
       </svg>
-      <span class="lbl" id="lightsLbl">Släck ljus</span>
     </button>
   </div>
 
@@ -504,8 +502,7 @@
     spinSeconds = Math.max(1, spinSeconds - 1); updateTime();
   });
   document.getElementById('lightsBtn').addEventListener('click', function () {
-    var off = document.body.classList.toggle('lights-off');
-    document.getElementById('lightsLbl').textContent = off ? 'Tänd ljus' : 'Släck ljus';
+    document.body.classList.toggle('lights-off');
   });
 
   generate();
