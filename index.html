@@ -6,21 +6,23 @@
 <title>Athenas Slumphjul</title>
 <style>
   :root {
-    --gold: #d4af37;
-    --gold-light: #f0d878;
-    --lapis: #1f3a93;
-    --lapis-dark: #14265e;
-    --terracotta: #b5533c;
-    --ivory: #f5efe0;
-    --bg: #101c3a;
+    --stone: #c6c1b4;
+    --stone-mid: #b0aba0;
+    --wall: #a5a29b;
+    --stone-dark: #8b867b;
+    --patina: #7e7a6e;
+    --brass: #b8912f;
+    --brass-light: #d9b45c;
+    --brass-dark: #7a5c14;
+    --ink: #3a362e;
+    --ivory: #f2eee4;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
     background:
-      radial-gradient(ellipse at top, #1c2f66 0%, var(--bg) 70%),
-      var(--bg);
-    color: var(--ivory);
+      radial-gradient(ellipse at top, #bdb9ae 0%, var(--wall) 55%, var(--stone-dark) 100%);
+    color: var(--ink);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -29,24 +31,25 @@
     transition: background 0.6s;
   }
   body.lights-off {
-    background: radial-gradient(ellipse at center, #05070f 0%, #000 100%);
+    background: radial-gradient(ellipse at center, #0c0b09 0%, #000 100%);
+    color: var(--ivory);
   }
   .meander {
     height: 22px;
     width: 100%;
     max-width: 720px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpath d='M2 20 H30 V4 H10 V12 H22' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpath d='M2 20 H30 V4 H10 V12 H22' fill='none' stroke='%23b8912f' stroke-width='3'/%3E%3C/svg%3E");
     background-repeat: repeat-x;
-    opacity: 0.9;
+    opacity: 0.85;
   }
   header.temple {
     margin-top: 14px;
     text-align: center;
     padding: 18px 40px 22px;
-    border: 3px solid var(--gold);
+    border: 3px solid var(--brass);
     border-radius: 6px;
-    background: linear-gradient(180deg, #22397c, #16265c);
-    box-shadow: 0 0 0 6px #0c1734, 0 8px 24px rgba(0,0,0,0.6), inset 0 0 30px rgba(212,175,55,0.15);
+    background: linear-gradient(180deg, var(--stone) 0%, var(--stone-mid) 100%);
+    box-shadow: inset 0 2px 8px rgba(255,255,255,0.5), inset 0 -6px 14px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.35);
     position: relative;
   }
   header.temple::before, header.temple::after {
@@ -55,19 +58,20 @@
     top: -34px;
     width: 18px;
     height: 34px;
-    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, #8a6d1f 4px 8px);
+    background: repeating-linear-gradient(90deg, var(--stone) 0 4px, var(--stone-dark) 4px 8px);
+    border: 1px solid var(--brass-dark);
     border-radius: 3px 3px 0 0;
   }
   header.temple::before { left: 24px; }
   header.temple::after { right: 24px; }
   h1 {
-    color: var(--gold-light);
+    color: var(--ink);
     font-size: 2rem;
     letter-spacing: 4px;
     text-transform: uppercase;
-    text-shadow: 0 2px 0 #7a5c14, 0 4px 10px rgba(0,0,0,0.7);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6), 0 -1px 2px rgba(0,0,0,0.35);
   }
-  .subtitle { color: var(--ivory); opacity: 0.85; font-style: italic; margin-top: 6px; letter-spacing: 1px; }
+  .subtitle { color: var(--ink); opacity: 0.75; font-style: italic; margin-top: 6px; letter-spacing: 1px; }
 
   .controls {
     margin-top: 22px;
@@ -77,21 +81,21 @@
     flex-direction: column;
     gap: 14px;
     padding: 18px;
-    border: 2px solid var(--gold);
+    border: 2px solid var(--brass);
     border-radius: 8px;
-    background: rgba(20, 38, 94, 0.55);
-    box-shadow: inset 0 0 24px rgba(0,0,0,0.4);
+    background: linear-gradient(180deg, rgba(198,193,180,0.85), rgba(176,171,160,0.85));
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.4), inset 0 -4px 10px rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.3);
   }
   body.lights-off .controls { display: none; }
-  label { color: var(--gold-light); letter-spacing: 1px; font-size: 0.95rem; }
+  label { color: var(--ink); letter-spacing: 1px; font-size: 0.95rem; font-weight: bold; }
   textarea, input[type="number"] {
     width: 100%;
     padding: 10px 12px;
     font-family: inherit;
     font-size: 1rem;
-    color: var(--bg);
+    color: var(--ink);
     background: var(--ivory);
-    border: 2px solid var(--gold);
+    border: 2px solid var(--brass-dark);
     border-radius: 4px;
   }
   textarea { resize: vertical; min-height: 44px; }
@@ -102,32 +106,32 @@
     letter-spacing: 1px;
     padding: 10px 18px;
     cursor: pointer;
-    color: #2a1e05;
-    background: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, #a8862a);
-    border: 2px solid #7a5c14;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--stone) 0%, var(--stone-mid) 60%, var(--stone-dark) 100%);
+    border: 2px solid var(--brass-dark);
     border-radius: 6px;
-    box-shadow: 0 3px 0 #6b5210, 0 6px 12px rgba(0,0,0,0.5);
+    box-shadow: 0 3px 0 var(--brass-dark), 0 6px 12px rgba(0,0,0,0.35);
     text-transform: uppercase;
     transition: transform 0.08s, box-shadow 0.08s, filter 0.2s;
   }
-  button:hover { filter: brightness(1.08); }
-  button:active { transform: translateY(3px); box-shadow: 0 0 0 #6b5210, 0 2px 6px rgba(0,0,0,0.5); }
+  button:hover { filter: brightness(1.05); }
+  button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--brass-dark), 0 2px 6px rgba(0,0,0,0.35); }
   button.secondary {
-    background: linear-gradient(180deg, #3a5bc0, var(--lapis) 60%, #14265e);
-    color: var(--ivory);
-    border-color: #0c1734;
-    box-shadow: 0 3px 0 #0a1330, 0 6px 12px rgba(0,0,0,0.5);
+    background: linear-gradient(180deg, var(--brass-light), var(--brass) 60%, var(--brass-dark));
+    color: var(--ink);
+    border-color: var(--brass-dark);
+    box-shadow: 0 3px 0 #5e460f, 0 6px 12px rgba(0,0,0,0.35);
   }
   .time-box {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     padding: 6px 14px;
-    border: 2px solid var(--gold);
+    border: 2px solid var(--brass-dark);
     border-radius: 6px;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.08);
   }
-  .time-box .value { font-size: 1.3rem; color: var(--gold-light); min-width: 64px; text-align: center; }
+  .time-box .value { font-size: 1.3rem; color: var(--ink); min-width: 64px; text-align: center; font-weight: bold; }
   .time-box button { padding: 6px 14px; font-size: 1.1rem; }
 
   .stage {
@@ -139,15 +143,15 @@
     width: 100%;
     max-width: 860px;
   }
-  .owl { flex: 0 0 auto; width: 84px; height: 120px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); }
+  .owl { flex: 0 0 auto; width: 84px; height: 120px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
   body.lights-off .owl { opacity: 0.25; }
   .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
-  .pointer { width: 90px; height: 74px; margin-bottom: -6px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.7)); }
+  .pointer { width: 90px; height: 74px; margin-bottom: -6px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5)); }
   canvas#wheel {
     border-radius: 50%;
-    border: 10px solid var(--gold);
-    box-shadow: 0 0 0 4px #7a5c14, 0 0 40px rgba(212,175,55,0.35), 0 14px 30px rgba(0,0,0,0.7);
-    background: var(--lapis-dark);
+    border: 10px solid var(--brass);
+    box-shadow: 0 0 0 4px var(--brass-dark), 0 0 40px rgba(184,145,47,0.4), 0 14px 30px rgba(0,0,0,0.5);
+    background: var(--stone-dark);
   }
   .hub {
     position: absolute;
@@ -155,8 +159,8 @@
     width: 64px; height: 64px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, #8a6d1f);
-    border: 3px solid #6b5210;
+    background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass) 60%, var(--brass-dark));
+    border: 3px solid var(--brass-dark);
     pointer-events: none;
     z-index: 2;
   }
@@ -164,13 +168,15 @@
     margin-top: 18px;
     min-height: 2rem;
     font-size: 1.5rem;
-    color: var(--gold-light);
+    color: var(--ink);
+    font-weight: bold;
     letter-spacing: 2px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
     text-align: center;
   }
   .start-bar { margin-top: 16px; display: flex; gap: 18px; align-items: center; }
   #startBtn { font-size: 1.25rem; padding: 14px 34px; }
+  #startBtn:disabled { filter: grayscale(0.6) brightness(0.85); cursor: wait; }
   #lightsBtn {
     display: inline-flex;
     flex-direction: column;
@@ -182,9 +188,8 @@
   }
   #lightsBtn svg { width: 44px; height: 40px; }
   #lightsBtn .lbl { font-size: 0.62rem; letter-spacing: 0.5px; text-transform: uppercase; }
-  body.lights-off #lightsBtn { filter: brightness(1.25); box-shadow: 0 0 18px rgba(212,175,55,0.8), 0 3px 0 #6b5210; }
-  #startBtn:disabled { filter: grayscale(0.7) brightness(0.7); cursor: wait; }
-  body.lights-off #result { color: var(--gold); }
+  body.lights-off #lightsBtn { filter: brightness(1.3); box-shadow: 0 0 18px rgba(184,145,47,0.9), 0 3px 0 var(--brass-dark); }
+  body.lights-off #result { color: var(--brass-light); text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
 </style>
 </head>
 <body>
@@ -218,43 +223,43 @@
 
   <div class="stage">
     <svg class="owl" viewBox="0 0 84 120" aria-hidden="true">
-      <path d="M18 22 L30 6 L38 20 Z" fill="#d4af37"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#d4af37"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#1f3a93" stroke="#d4af37" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f5efe0" opacity="0.15"/>
-      <circle cx="31" cy="44" r="12" fill="#f5efe0" stroke="#d4af37" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#f5efe0" stroke="#d4af37" stroke-width="2.5"/>
-      <circle cx="31" cy="44" r="5" fill="#101c3a"/>
-      <circle cx="53" cy="44" r="5" fill="#101c3a"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#d4af37"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#14265e" stroke="#d4af37" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#14265e" stroke="#d4af37" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f"/>
+      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#8b867b" stroke="#b8912f" stroke-width="3"/>
+      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f2eee4" opacity="0.18"/>
+      <circle cx="31" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <circle cx="53" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <circle cx="31" cy="44" r="5" fill="#3a362e"/>
+      <circle cx="53" cy="44" r="5" fill="#3a362e"/>
+      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f"/>
+      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
+      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
+      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#b8912f" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
 
     <div class="wheel-wrap">
       <svg class="pointer" viewBox="0 0 90 74" aria-hidden="true">
-        <path d="M45 6 C20 6 12 26 12 40 L12 52 L26 52 L26 40 C26 34 30 30 34 28 L34 66 L56 66 L56 28 C60 30 64 34 64 40 L64 52 L78 52 L78 40 C78 26 70 6 45 6 Z" fill="#d4af37" stroke="#7a5c14" stroke-width="2.5"/>
-        <path d="M45 6 C30 6 24 0 26 -2" fill="none" stroke="#b5533c" stroke-width="7" stroke-linecap="round" transform="translate(0,4)"/>
-        <circle cx="45" cy="46" r="6" fill="#101c3a"/>
+        <path d="M45 6 C20 6 12 26 12 40 L12 52 L26 52 L26 40 C26 34 30 30 34 28 L34 66 L56 66 L56 28 C60 30 64 34 64 40 L64 52 L78 52 L78 40 C78 26 70 6 45 6 Z" fill="#b8912f" stroke="#7a5c14" stroke-width="2.5"/>
+        <path d="M45 10 C32 10 26 4 28 1" fill="none" stroke="#8b867b" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="45" cy="46" r="6" fill="#3a362e"/>
       </svg>
       <canvas id="wheel" width="440" height="440"></canvas>
       <div class="hub"></div>
     </div>
 
     <svg class="owl" viewBox="0 0 84 120" aria-hidden="true" style="transform: scaleX(-1)">
-      <path d="M18 22 L30 6 L38 20 Z" fill="#d4af37"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#d4af37"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#1f3a93" stroke="#d4af37" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f5efe0" opacity="0.15"/>
-      <circle cx="31" cy="44" r="12" fill="#f5efe0" stroke="#d4af37" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#f5efe0" stroke="#d4af37" stroke-width="2.5"/>
-      <circle cx="31" cy="44" r="5" fill="#101c3a"/>
-      <circle cx="53" cy="44" r="5" fill="#101c3a"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#d4af37"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#14265e" stroke="#d4af37" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#14265e" stroke="#d4af37" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f"/>
+      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#8b867b" stroke="#b8912f" stroke-width="3"/>
+      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f2eee4" opacity="0.18"/>
+      <circle cx="31" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <circle cx="53" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <circle cx="31" cy="44" r="5" fill="#3a362e"/>
+      <circle cx="53" cy="44" r="5" fill="#3a362e"/>
+      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f"/>
+      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
+      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
+      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#b8912f" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
   </div>
 
@@ -264,14 +269,14 @@
     <button type="button" id="startBtn">Starta hjulet</button>
     <button type="button" id="lightsBtn" title="Släck eller tänd allt utom hjulet">
       <svg viewBox="0 0 44 40" aria-hidden="true">
-        <path d="M9 10 L15 2 L19 8 Z" fill="#2a1e05"/>
-        <path d="M35 10 L29 2 L25 8 Z" fill="#2a1e05"/>
+        <path d="M9 10 L15 2 L19 8 Z" fill="#3a362e"/>
+        <path d="M35 10 L29 2 L25 8 Z" fill="#3a362e"/>
         <ellipse cx="22" cy="22" rx="17" ry="17" fill="#7a5c14"/>
-        <circle cx="15" cy="18" r="7" fill="#f5efe0"/>
-        <circle cx="29" cy="18" r="7" fill="#f5efe0"/>
-        <circle cx="15" cy="18" r="3.2" fill="#101c3a"/>
-        <circle cx="29" cy="18" r="3.2" fill="#101c3a"/>
-        <path d="M22 24 L18.5 29 L22 32.5 L25.5 29 Z" fill="#f5efe0"/>
+        <circle cx="15" cy="18" r="7" fill="#f2eee4"/>
+        <circle cx="29" cy="18" r="7" fill="#f2eee4"/>
+        <circle cx="15" cy="18" r="3.2" fill="#3a362e"/>
+        <circle cx="29" cy="18" r="3.2" fill="#3a362e"/>
+        <path d="M22 24 L18.5 29 L22 32.5 L25.5 29 Z" fill="#f2eee4"/>
       </svg>
       <span class="lbl" id="lightsLbl">Släck ljus</span>
     </button>
@@ -290,8 +295,8 @@
   var spinning = false;
   var spinSeconds = 5;
 
-  var palette = ['#d4af37', '#1f3a93', '#b5533c', '#f5efe0', '#2e6b4f', '#7a4b94', '#c98a2d', '#31456e'];
-  var textColors = { '#f5efe0': '#101c3a' };
+  var palette = ['#c6c1b4', '#a5a29b', '#b8912f', '#8b867b', '#d9b45c', '#b0aba0', '#7e7a6e', '#c9c4b6'];
+  var lightText = ['#b8912f', '#8b867b', '#7e7a6e'];
 
   function parseCategories() {
     var raw = document.getElementById('categories').value.trim();
@@ -303,9 +308,9 @@
     ctx.clearRect(0, 0, size, size);
     var n = labels.length;
     if (n === 0) {
-      ctx.fillStyle = '#14265e';
+      ctx.fillStyle = '#8b867b';
       ctx.beginPath(); ctx.arc(center, center, center - 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#d4af37';
+      ctx.fillStyle = '#f2eee4';
       ctx.font = '20px Georgia';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('Ange kategorier och generera', center, center);
@@ -321,7 +326,7 @@
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#d4af37';
+      ctx.strokeStyle = '#b8912f';
       ctx.lineWidth = 3;
       ctx.stroke();
 
@@ -330,8 +335,7 @@
       ctx.rotate(start + step / 2);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = textColors[color] || '#101c3a';
-      if (['#1f3a93', '#2e6b4f', '#7a4b94', '#31456e', '#b5533c'].indexOf(color) !== -1) ctx.fillStyle = '#f5efe0';
+      ctx.fillStyle = lightText.indexOf(color) !== -1 ? '#f2eee4' : '#3a362e';
       var fs = Math.max(14, Math.min(26, (center - 70) / Math.max(6, labels[i].length) * 1.6));
       ctx.font = 'bold ' + fs + 'px Georgia';
       ctx.fillText(labels[i], center - 24, 0);
@@ -357,7 +361,8 @@
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
   function startSpin() {
-    if (spinning || labels.length === 0) { if (labels.length === 0) generate(); else return; }
+    if (spinning) return;
+    if (labels.length === 0) generate();
     spinning = true;
     document.getElementById('startBtn').disabled = true;
     document.getElementById('result').textContent = 'Hjulet snurrar...';
