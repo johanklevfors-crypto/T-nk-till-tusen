@@ -275,11 +275,6 @@
   </svg>
 
   <div class="meander"></div>
-  <header class="temple">
-    <h1>Athenas Slumphjul</h1>
-    <p class="subtitle">Låt vishetens gudinna avgöra – ett klassiskt grekiskt ödeshjul</p>
-    <div class="meander frieze"></div>
-  </header>
 
   <div class="controls" id="controls">
     <div>
@@ -400,21 +395,24 @@
     }
     for (i = 0; i < n; i++) {
       start = rotation + i * step;
+      var mid = start + step / 2;
+      var flip = mid > Math.PI / 2 && mid < Math.PI * 3 / 2;
       ctx.save();
       ctx.translate(center, center);
-      ctx.rotate(start + step / 2);
-      ctx.textAlign = 'right';
+      ctx.rotate(mid);
+      if (flip) { ctx.rotate(Math.PI); ctx.textAlign = 'left'; } else { ctx.textAlign = 'right'; }
       ctx.textBaseline = 'middle';
       ctx.fillStyle = lightText.indexOf(palette[i % palette.length]) !== -1 ? '#f2eee4' : '#3a362e';
       var fs = Math.max(14, Math.min(26, (center - 70) / Math.max(6, labels[i].length) * 1.6));
       ctx.font = 'bold ' + fs + 'px Georgia';
+      var tx = flip ? -(center - 24) : center - 24;
       ctx.shadowColor = 'rgba(255,255,255,0.55)';
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 1.2;
-      ctx.fillText(labels[i], center - 24, 0);
+      ctx.fillText(labels[i], tx, 0);
       ctx.shadowColor = 'rgba(0,0,0,0.45)';
       ctx.shadowOffsetY = -0.8;
-      ctx.fillText(labels[i], center - 24, 0);
+      ctx.fillText(labels[i], tx, 0);
       ctx.restore();
     }
     var shade = ctx.createRadialGradient(center, center, 20, center, center, center - 4);
