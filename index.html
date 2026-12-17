@@ -190,7 +190,7 @@
   img.owl.mirror { transform: scaleX(-1); }
   body.lights-off .owl { opacity: 0.25; }
   .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
-  .pointer { width: 90px; height: 74px; margin-bottom: -8px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55)); }
+  img.pointer { width: 190px; height: auto; margin-bottom: -46px; z-index: 3; position: relative; filter: drop-shadow(-2px -2px 0 rgba(255,255,255,0.35)) drop-shadow(3px 4px 6px rgba(0,0,0,0.5)); }
   .wheel-frame {
     padding: 16px;
     border-radius: 50%;
@@ -297,18 +297,7 @@
     <img class="owl" src="owl.png" alt="Stenuggla">
 
     <div class="wheel-wrap">
-      <svg class="pointer" viewBox="0 0 90 74" aria-hidden="true">
-        <defs>
-          <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e8cd7f"/>
-            <stop offset="0.5" stop-color="#b8912f"/>
-            <stop offset="1" stop-color="#7a5c14"/>
-          </linearGradient>
-        </defs>
-        <path d="M45 6 C20 6 12 26 12 40 L12 52 L26 52 L26 40 C26 34 30 30 34 28 L34 66 L56 66 L56 28 C60 30 64 34 64 40 L64 52 L78 52 L78 40 C78 26 70 6 45 6 Z" fill="url(#brassGrad)" stroke="#5e460f" stroke-width="2.5"/>
-        <path d="M45 10 C32 10 26 4 28 1" fill="none" stroke="#8b867b" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="45" cy="46" r="6" fill="#3a362e"/>
-      </svg>
+      <img class="pointer" src="athena.png" alt="Athena-symbol">
       <div class="wheel-frame">
         <canvas id="wheel" width="440" height="440"></canvas>
       </div>
