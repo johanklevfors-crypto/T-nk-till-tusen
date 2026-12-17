@@ -7,13 +7,14 @@
 <style>
   :root {
     --stone: #c6c1b4;
+    --stone-light: #d8d3c6;
     --stone-mid: #b0aba0;
     --wall: #a5a29b;
     --stone-dark: #8b867b;
     --patina: #7e7a6e;
     --brass: #b8912f;
     --brass-light: #d9b45c;
-    --brass-dark: #7a5c14;
+    --brass-dark: #6e5312;
     --ink: #3a362e;
     --ivory: #f2eee4;
   }
@@ -21,7 +22,7 @@
   body {
     font-family: Georgia, 'Times New Roman', serif;
     background:
-      radial-gradient(ellipse at top, #bdb9ae 0%, var(--wall) 55%, var(--stone-dark) 100%);
+      radial-gradient(ellipse at top, #beb9ad 0%, var(--wall) 55%, #96917f 100%);
     color: var(--ink);
     min-height: 100vh;
     display: flex;
@@ -34,44 +35,58 @@
     background: radial-gradient(ellipse at center, #0c0b09 0%, #000 100%);
     color: var(--ivory);
   }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+  .grain.fine { background: #909090; filter: url(#stoneFine); opacity: 0.14; mix-blend-mode: multiply; }
+  .grain.coarse { background: #a0a0a0; filter: url(#stoneCoarse); opacity: 0.10; mix-blend-mode: overlay; }
+  body.lights-off .grain { opacity: 0.05; }
+
   .meander {
     height: 22px;
     width: 100%;
     max-width: 720px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpath d='M2 20 H30 V4 H10 V12 H22' fill='none' stroke='%23b8912f' stroke-width='3'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Cpath d='M2 20 H30 V4 H10 V12 H22' fill='none' stroke='%236e5312' stroke-width='3'/%3E%3Cpath d='M2 21.5 H30 V5.5 H10 V13.5 H22' fill='none' stroke='%23d9b45c' stroke-width='1'/%3E%3C/svg%3E");
     background-repeat: repeat-x;
-    opacity: 0.85;
   }
   header.temple {
     margin-top: 14px;
     text-align: center;
-    padding: 18px 40px 22px;
-    border: 3px solid var(--brass);
-    border-radius: 6px;
-    background: linear-gradient(180deg, var(--stone) 0%, var(--stone-mid) 100%);
-    box-shadow: inset 0 2px 8px rgba(255,255,255,0.5), inset 0 -6px 14px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.35);
+    padding: 20px 44px 16px;
+    border: 2px solid var(--brass-dark);
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--stone-light) 0%, var(--stone) 45%, var(--stone-mid) 100%);
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,0.7),
+      inset 0 -8px 16px rgba(0,0,0,0.22),
+      inset 2px 0 6px rgba(255,255,255,0.3),
+      inset -2px 0 6px rgba(0,0,0,0.15),
+      0 10px 26px rgba(0,0,0,0.4);
     position: relative;
   }
   header.temple::before, header.temple::after {
     content: "";
     position: absolute;
-    top: -34px;
-    width: 18px;
-    height: 34px;
-    background: repeating-linear-gradient(90deg, var(--stone) 0 4px, var(--stone-dark) 4px 8px);
+    top: -36px;
+    width: 20px;
+    height: 36px;
+    background: repeating-linear-gradient(90deg, var(--stone-light) 0 4px, var(--stone-dark) 4px 9px);
     border: 1px solid var(--brass-dark);
-    border-radius: 3px 3px 0 0;
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 0 2px 2px rgba(255,255,255,0.6), inset 0 -4px 6px rgba(0,0,0,0.3);
   }
-  header.temple::before { left: 24px; }
-  header.temple::after { right: 24px; }
+  header.temple::before { left: 26px; }
+  header.temple::after { right: 26px; }
   h1 {
     color: var(--ink);
     font-size: 2rem;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     text-transform: uppercase;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.6), 0 -1px 2px rgba(0,0,0,0.35);
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.65);
   }
-  .subtitle { color: var(--ink); opacity: 0.75; font-style: italic; margin-top: 6px; letter-spacing: 1px; }
+  .subtitle {
+    color: var(--ink); opacity: 0.8; font-style: italic; margin-top: 6px; letter-spacing: 1px;
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .frieze { max-width: 100%; margin: 12px auto 0; opacity: 0.9; }
 
   .controls {
     margin-top: 22px;
@@ -81,13 +96,19 @@
     flex-direction: column;
     gap: 14px;
     padding: 18px;
-    border: 2px solid var(--brass);
-    border-radius: 8px;
-    background: linear-gradient(180deg, rgba(198,193,180,0.85), rgba(176,171,160,0.85));
-    box-shadow: inset 0 2px 6px rgba(255,255,255,0.4), inset 0 -4px 10px rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.3);
+    border: 2px solid var(--brass-dark);
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(216,211,198,0.92), rgba(176,171,160,0.92));
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,0.6),
+      inset 0 -6px 12px rgba(0,0,0,0.2),
+      0 8px 20px rgba(0,0,0,0.35);
   }
   body.lights-off .controls { display: none; }
-  label { color: var(--ink); letter-spacing: 1px; font-size: 0.95rem; font-weight: bold; }
+  label {
+    color: var(--ink); letter-spacing: 1px; font-size: 0.95rem; font-weight: bold;
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.5);
+  }
   textarea, input[type="number"] {
     width: 100%;
     padding: 10px 12px;
@@ -96,7 +117,8 @@
     color: var(--ink);
     background: var(--ivory);
     border: 2px solid var(--brass-dark);
-    border-radius: 4px;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.25);
   }
   textarea { resize: vertical; min-height: 44px; }
   .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -107,20 +129,32 @@
     padding: 10px 18px;
     cursor: pointer;
     color: var(--ink);
-    background: linear-gradient(180deg, var(--stone) 0%, var(--stone-mid) 60%, var(--stone-dark) 100%);
+    background: linear-gradient(180deg, var(--stone-light) 0%, var(--stone-mid) 55%, var(--stone-dark) 100%);
     border: 2px solid var(--brass-dark);
-    border-radius: 6px;
-    box-shadow: 0 3px 0 var(--brass-dark), 0 6px 12px rgba(0,0,0,0.35);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 1px 2px rgba(255,255,255,0.7),
+      inset 0 -3px 5px rgba(0,0,0,0.25),
+      0 3px 0 var(--brass-dark),
+      0 6px 12px rgba(0,0,0,0.4);
     text-transform: uppercase;
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.5);
     transition: transform 0.08s, box-shadow 0.08s, filter 0.2s;
   }
-  button:hover { filter: brightness(1.05); }
-  button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--brass-dark), 0 2px 6px rgba(0,0,0,0.35); }
+  button:hover { filter: brightness(1.06); }
+  button:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), 0 0 0 var(--brass-dark), 0 2px 6px rgba(0,0,0,0.4);
+  }
   button.secondary {
-    background: linear-gradient(180deg, var(--brass-light), var(--brass) 60%, var(--brass-dark));
-    color: var(--ink);
-    border-color: var(--brass-dark);
-    box-shadow: 0 3px 0 #5e460f, 0 6px 12px rgba(0,0,0,0.35);
+    background: linear-gradient(180deg, var(--brass-light), var(--brass) 60%, #9a7a26);
+    color: #2e2508;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+    box-shadow:
+      inset 0 1px 2px rgba(255,255,255,0.6),
+      inset 0 -3px 5px rgba(0,0,0,0.3),
+      0 3px 0 #4d3b0c,
+      0 6px 12px rgba(0,0,0,0.4);
   }
   .time-box {
     display: inline-flex;
@@ -128,10 +162,14 @@
     gap: 12px;
     padding: 6px 14px;
     border: 2px solid var(--brass-dark);
-    border-radius: 6px;
-    background: rgba(0,0,0,0.08);
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--stone-mid), var(--stone-dark));
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
   }
-  .time-box .value { font-size: 1.3rem; color: var(--ink); min-width: 64px; text-align: center; font-weight: bold; }
+  .time-box .value {
+    font-size: 1.3rem; color: var(--ivory); min-width: 64px; text-align: center; font-weight: bold;
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.35);
+  }
   .time-box button { padding: 6px 14px; font-size: 1.1rem; }
 
   .stage {
@@ -141,16 +179,29 @@
     justify-content: center;
     gap: 8px;
     width: 100%;
-    max-width: 860px;
+    max-width: 900px;
   }
-  .owl { flex: 0 0 auto; width: 84px; height: 120px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+  .owl { flex: 0 0 auto; width: 88px; height: 126px; filter: drop-shadow(0 5px 9px rgba(0,0,0,0.5)); }
   body.lights-off .owl { opacity: 0.25; }
   .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
-  .pointer { width: 90px; height: 74px; margin-bottom: -6px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5)); }
-  canvas#wheel {
+  .pointer { width: 90px; height: 74px; margin-bottom: -8px; z-index: 3; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55)); }
+  .wheel-frame {
+    padding: 16px;
     border-radius: 50%;
-    border: 10px solid var(--brass);
-    box-shadow: 0 0 0 4px var(--brass-dark), 0 0 40px rgba(184,145,47,0.4), 0 14px 30px rgba(0,0,0,0.5);
+    background: linear-gradient(145deg, var(--stone-light) 0%, var(--stone) 40%, var(--stone-dark) 100%);
+    border: 2px solid var(--brass-dark);
+    box-shadow:
+      inset 0 4px 10px rgba(255,255,255,0.55),
+      inset 0 -10px 20px rgba(0,0,0,0.3),
+      inset 6px 0 14px rgba(255,255,255,0.25),
+      inset -6px 0 14px rgba(0,0,0,0.2),
+      0 16px 34px rgba(0,0,0,0.5);
+  }
+  canvas#wheel {
+    display: block;
+    border-radius: 50%;
+    border: 4px solid var(--brass-dark);
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.35), 0 0 0 3px var(--brass-light);
     background: var(--stone-dark);
   }
   .hub {
@@ -159,8 +210,9 @@
     width: 64px; height: 64px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass) 60%, var(--brass-dark));
+    background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass) 55%, var(--brass-dark));
     border: 3px solid var(--brass-dark);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -4px 8px rgba(0,0,0,0.4), 0 3px 6px rgba(0,0,0,0.5);
     pointer-events: none;
     z-index: 2;
   }
@@ -171,7 +223,7 @@
     color: var(--ink);
     font-weight: bold;
     letter-spacing: 2px;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    text-shadow: 0 -1px 1px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.6);
     text-align: center;
   }
   .start-bar { margin-top: 16px; display: flex; gap: 18px; align-items: center; }
@@ -188,15 +240,29 @@
   }
   #lightsBtn svg { width: 44px; height: 40px; }
   #lightsBtn .lbl { font-size: 0.62rem; letter-spacing: 0.5px; text-transform: uppercase; }
-  body.lights-off #lightsBtn { filter: brightness(1.3); box-shadow: 0 0 18px rgba(184,145,47,0.9), 0 3px 0 var(--brass-dark); }
-  body.lights-off #result { color: var(--brass-light); text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+  body.lights-off #lightsBtn { filter: brightness(1.3); box-shadow: 0 0 18px rgba(184,145,47,0.9), inset 0 1px 2px rgba(255,255,255,0.5), 0 3px 0 var(--brass-dark); }
+  body.lights-off #result { color: var(--brass-light); text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="stoneFine">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="stoneCoarse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+  <div class="grain fine"></div>
+  <div class="grain coarse"></div>
+
   <div class="meander"></div>
   <header class="temple">
     <h1>Athenas Slumphjul</h1>
     <p class="subtitle">Låt vishetens gudinna avgöra – ett klassiskt grekiskt ödeshjul</p>
+    <div class="meander frieze"></div>
   </header>
 
   <div class="controls" id="controls">
@@ -223,43 +289,58 @@
 
   <div class="stage">
     <svg class="owl" viewBox="0 0 84 120" aria-hidden="true">
-      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#8b867b" stroke="#b8912f" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f2eee4" opacity="0.18"/>
-      <circle cx="31" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <ellipse cx="42" cy="66" rx="34" ry="48" fill="#b0aba0" opacity="0.55"/>
+      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#a5a29b" stroke="#6e5312" stroke-width="3"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="none" stroke="#d8d3c6" stroke-width="1" opacity="0.6" transform="translate(-1,-1)"/>
+      <circle cx="31" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
+      <circle cx="53" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
+      <circle cx="31" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
+      <circle cx="53" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
       <circle cx="31" cy="44" r="5" fill="#3a362e"/>
       <circle cx="53" cy="44" r="5" fill="#3a362e"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#b8912f" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
+      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
+      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#6e5312" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
 
     <div class="wheel-wrap">
       <svg class="pointer" viewBox="0 0 90 74" aria-hidden="true">
-        <path d="M45 6 C20 6 12 26 12 40 L12 52 L26 52 L26 40 C26 34 30 30 34 28 L34 66 L56 66 L56 28 C60 30 64 34 64 40 L64 52 L78 52 L78 40 C78 26 70 6 45 6 Z" fill="#b8912f" stroke="#7a5c14" stroke-width="2.5"/>
+        <defs>
+          <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8cd7f"/>
+            <stop offset="0.5" stop-color="#b8912f"/>
+            <stop offset="1" stop-color="#7a5c14"/>
+          </linearGradient>
+        </defs>
+        <path d="M45 6 C20 6 12 26 12 40 L12 52 L26 52 L26 40 C26 34 30 30 34 28 L34 66 L56 66 L56 28 C60 30 64 34 64 40 L64 52 L78 52 L78 40 C78 26 70 6 45 6 Z" fill="url(#brassGrad)" stroke="#5e460f" stroke-width="2.5"/>
         <path d="M45 10 C32 10 26 4 28 1" fill="none" stroke="#8b867b" stroke-width="7" stroke-linecap="round"/>
         <circle cx="45" cy="46" r="6" fill="#3a362e"/>
       </svg>
-      <canvas id="wheel" width="440" height="440"></canvas>
+      <div class="wheel-frame">
+        <canvas id="wheel" width="440" height="440"></canvas>
+      </div>
       <div class="hub"></div>
     </div>
 
     <svg class="owl" viewBox="0 0 84 120" aria-hidden="true" style="transform: scaleX(-1)">
-      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f"/>
-      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f"/>
-      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#8b867b" stroke="#b8912f" stroke-width="3"/>
-      <ellipse cx="42" cy="66" rx="20" ry="32" fill="#f2eee4" opacity="0.18"/>
-      <circle cx="31" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
-      <circle cx="53" cy="44" r="12" fill="#f2eee4" stroke="#b8912f" stroke-width="2.5"/>
+      <ellipse cx="42" cy="66" rx="34" ry="48" fill="#b0aba0" opacity="0.55"/>
+      <path d="M18 22 L30 6 L38 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <path d="M66 22 L54 6 L46 20 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="#a5a29b" stroke="#6e5312" stroke-width="3"/>
+      <ellipse cx="42" cy="66" rx="30" ry="44" fill="none" stroke="#d8d3c6" stroke-width="1" opacity="0.6" transform="translate(-1,-1)"/>
+      <circle cx="31" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
+      <circle cx="53" cy="44" r="12" fill="#d8d3c6" stroke="#6e5312" stroke-width="2.5"/>
+      <circle cx="31" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
+      <circle cx="53" cy="44" r="12" fill="none" stroke="#f2eee4" stroke-width="1" opacity="0.6" transform="translate(-0.7,-0.7)"/>
       <circle cx="31" cy="44" r="5" fill="#3a362e"/>
       <circle cx="53" cy="44" r="5" fill="#3a362e"/>
-      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f"/>
-      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
-      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#7e7a6e" stroke="#b8912f" stroke-width="2"/>
-      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#b8912f" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M42 52 L36 62 L42 68 L48 62 Z" fill="#b8912f" stroke="#6e5312" stroke-width="1.5"/>
+      <path d="M14 60 Q4 78 16 96 Q22 82 20 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
+      <path d="M70 60 Q80 78 68 96 Q62 82 64 66 Z" fill="#8b867b" stroke="#6e5312" stroke-width="2"/>
+      <path d="M32 108 v6 M38 108 v6 M46 108 v6 M52 108 v6" stroke="#6e5312" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
   </div>
 
@@ -271,7 +352,8 @@
       <svg viewBox="0 0 44 40" aria-hidden="true">
         <path d="M9 10 L15 2 L19 8 Z" fill="#3a362e"/>
         <path d="M35 10 L29 2 L25 8 Z" fill="#3a362e"/>
-        <ellipse cx="22" cy="22" rx="17" ry="17" fill="#7a5c14"/>
+        <ellipse cx="22" cy="22" rx="17" ry="17" fill="#6e5312"/>
+        <ellipse cx="22" cy="21" rx="15" ry="15" fill="#b8912f"/>
         <circle cx="15" cy="18" r="7" fill="#f2eee4"/>
         <circle cx="29" cy="18" r="7" fill="#f2eee4"/>
         <circle cx="15" cy="18" r="3.2" fill="#3a362e"/>
@@ -295,7 +377,7 @@
   var spinning = false;
   var spinSeconds = 5;
 
-  var palette = ['#c6c1b4', '#a5a29b', '#b8912f', '#8b867b', '#d9b45c', '#b0aba0', '#7e7a6e', '#c9c4b6'];
+  var palette = ['#c6c1b4', '#a5a29b', '#b8912f', '#8b867b', '#d9b45c', '#b0aba0', '#7e7a6e', '#cdc8ba'];
   var lightText = ['#b8912f', '#8b867b', '#7e7a6e'];
 
   function parseCategories() {
@@ -317,30 +399,72 @@
       return;
     }
     var step = (Math.PI * 2) / n;
-    for (var i = 0; i < n; i++) {
-      var start = rotation + i * step;
-      var color = palette[i % palette.length];
+    var i, start, color;
+    for (i = 0; i < n; i++) {
+      start = rotation + i * step;
+      color = palette[i % palette.length];
       ctx.beginPath();
       ctx.moveTo(center, center);
       ctx.arc(center, center, center - 6, start, start + step);
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
-      ctx.strokeStyle = '#b8912f';
-      ctx.lineWidth = 3;
+    }
+    for (i = 0; i < n; i++) {
+      start = rotation + i * step;
+      var ex = center + Math.cos(start) * (center - 6);
+      var ey = center + Math.sin(start) * (center - 6);
+      ctx.beginPath();
+      ctx.moveTo(center, center);
+      ctx.lineTo(ex, ey);
+      ctx.strokeStyle = 'rgba(0,0,0,0.4)';
+      ctx.lineWidth = 4;
       ctx.stroke();
-
+      ctx.beginPath();
+      ctx.moveTo(center + Math.cos(start + 0.004) * 2, center + Math.sin(start + 0.004) * 2);
+      ctx.lineTo(ex + Math.cos(start + 0.004) * 2, ey + Math.sin(start + 0.004) * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    for (i = 0; i < n; i++) {
+      start = rotation + i * step;
       ctx.save();
       ctx.translate(center, center);
       ctx.rotate(start + step / 2);
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = lightText.indexOf(color) !== -1 ? '#f2eee4' : '#3a362e';
+      ctx.fillStyle = lightText.indexOf(palette[i % palette.length]) !== -1 ? '#f2eee4' : '#3a362e';
       var fs = Math.max(14, Math.min(26, (center - 70) / Math.max(6, labels[i].length) * 1.6));
       ctx.font = 'bold ' + fs + 'px Georgia';
+      ctx.shadowColor = 'rgba(255,255,255,0.55)';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 1.2;
+      ctx.fillText(labels[i], center - 24, 0);
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowOffsetY = -0.8;
       ctx.fillText(labels[i], center - 24, 0);
       ctx.restore();
     }
+    var shade = ctx.createRadialGradient(center, center, 20, center, center, center - 4);
+    shade.addColorStop(0, 'rgba(255,255,255,0.28)');
+    shade.addColorStop(0.55, 'rgba(255,255,255,0.05)');
+    shade.addColorStop(0.85, 'rgba(0,0,0,0.12)');
+    shade.addColorStop(1, 'rgba(0,0,0,0.35)');
+    ctx.beginPath();
+    ctx.arc(center, center, center - 6, 0, Math.PI * 2);
+    ctx.fillStyle = shade;
+    ctx.fill();
+    var rings = [0.52, 0.78];
+    for (i = 0; i < rings.length; i++) {
+      var r = center * rings[i];
+      ctx.beginPath(); ctx.arc(center, center, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(center, center, r + 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(center, center, center - 6, 0, Math.PI * 2);
+    ctx.strokeStyle = '#6e5312'; ctx.lineWidth = 5; ctx.stroke();
   }
 
   function generate() {
