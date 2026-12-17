@@ -21,8 +21,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
-    background:
-      radial-gradient(ellipse at top, #beb9ad 0%, var(--wall) 55%, #96917f 100%);
+    background: #b3aea3 url("background.jpg") center / cover no-repeat fixed;
     color: var(--ink);
     min-height: 100vh;
     display: flex;
@@ -32,7 +31,7 @@
     transition: background 0.6s;
   }
   body.lights-off {
-    background: radial-gradient(ellipse at center, #0c0b09 0%, #000 100%);
+    background: #000;
     color: var(--ivory);
   }
   .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
@@ -173,7 +172,9 @@
   .time-box button { padding: 6px 14px; font-size: 1.1rem; }
 
   .stage {
+    flex: 1;
     margin-top: 26px;
+    min-height: 480px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -190,7 +191,18 @@
   img.owl.mirror { transform: scaleX(-1); }
   body.lights-off .owl { opacity: 0.25; }
   .wheel-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
-  img.pointer { width: 190px; height: auto; margin-bottom: -46px; z-index: 3; position: relative; filter: drop-shadow(-2px -2px 0 rgba(255,255,255,0.35)) drop-shadow(3px 4px 6px rgba(0,0,0,0.5)); }
+  .pointer {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-top: 26px solid var(--brass);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.55));
+    z-index: 3;
+  }
   .wheel-frame {
     padding: 16px;
     border-radius: 50%;
@@ -261,8 +273,6 @@
       <feColorMatrix type="saturate" values="0"/>
     </filter>
   </svg>
-  <div class="grain fine"></div>
-  <div class="grain coarse"></div>
 
   <div class="meander"></div>
   <header class="temple">
@@ -294,17 +304,15 @@
   </div>
 
   <div class="stage">
-    <img class="owl" src="owl.png" alt="Stenuggla">
 
     <div class="wheel-wrap">
-      <img class="pointer" src="athena.png" alt="Athena-symbol">
+      <div class="pointer"></div>
       <div class="wheel-frame">
         <canvas id="wheel" width="440" height="440"></canvas>
       </div>
       <div class="hub"></div>
     </div>
 
-    <img class="owl mirror" src="owl.png" alt="Stenuggla, spegelvänd">
   </div>
 
   <div id="result"></div>
